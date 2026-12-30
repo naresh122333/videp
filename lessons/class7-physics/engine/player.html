@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="/node_modules/@fontsource/baloo-tammudu-2/700.css"><link rel="stylesheet" href="/node_modules/@fontsource/noto-sans-telugu/700.css">
+<style>
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Baloo Tammudu 2","Noto Sans Telugu",Inter,sans-serif;font-weight:700;color:#fff}
+canvas{position:absolute;inset:0}#fade{position:absolute;inset:0;background:#0b1330}
+#cap{position:absolute;bottom:34px;left:180px;right:180px;text-align:center;font-size:50px;line-height:1.3}
+#cap span{background:#0b1330d9;padding:14px 30px 2px;border-radius:18px;display:inline-block}
+.l{position:absolute;white-space:nowrap;background:#fff;color:#14224d;border-radius:16px;padding:13px 24px 1px;font-size:40px;line-height:1.3;box-shadow:0 8px 24px #0006;transform-origin:center}
+.l.icon{background:none;box-shadow:none;padding:0;font-size:0}.l.big{background:none;box-shadow:none;color:#fff;font-size:92px;text-shadow:0 6px 28px #000c;white-space:normal;text-align:center;width:1500px;line-height:1.2}
+.l.q{white-space:normal;text-align:center;width:1180px;font-size:62px;padding:46px 60px 24px;border-radius:36px;line-height:1.3}.l.ans{font-size:78px;background:#16a34a;color:#fff;padding:26px 60px 4px;border-radius:40px}
+.l.cnt{width:130px;height:130px;border-radius:50%;background:#ff8a1f;color:#fff;font:800 78px/130px Inter,sans-serif;text-align:center;padding:0}
+</style><div id="fade"></div><div id="cap"><span></span></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","engine":"/engine/engine.js"}}</script>
+<script type="module">
+import {T,R,W,H,V,ss,pop} from 'engine';
+const q=new URLSearchParams(location.search),dir=q.get('lesson'),D=await (await fetch(`/${dir}/build/${q.get('lang')}.json`)).json();
+const cam=new T.PerspectiveCamera(35,W/H,.1,100);cam.setViewOffset(W,H,0,45,W,H);document.body.prepend(R.domElement);
+const mod=await import(`/${dir}/scenes.js`),scenes=[];
+const icons={no:'<svg width="130" height="130" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#dc2626" stroke="#fff" stroke-width="5"/><path d="M32 32 68 68M68 32 32 68" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg>',yes:'<svg width="130" height="130" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#16a34a" stroke="#fff" stroke-width="5"/><path d="M28 52 44 68 73 35" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+for(const s of D.scenes){const labels=[],L=s.lines.map(l=>l.t),E=s.lines.map(l=>l.end);
+ // at(line,/word/): time that a word is spoken in either language
+ const at=(i,re,n=0)=>{const w=s.lines[i].words.filter(x=>re.test(x[1]))[n];if(!w)throw Error(`${s.id} line ${i}: no word ${re} in ${D.lang}`);return w[0]};
+ const tr=(te,en)=>D.lang==='te'?te:en;
+ const label=(text,pos,windows,o={})=>{const e=document.createElement('div');e.className='l '+(o.cls||'');if(icons[text]){e.className+=' icon';e.innerHTML=icons[text]}else e.textContent=text;if(o.bg){e.style.background=o.bg;e.style.color='#fff'}document.body.append(e);if(typeof windows[0]==='number')windows=[windows];const r={e,pos,windows,o};labels.push(r);return r};
+ if(!mod.scenes[s.id])throw Error('no scene '+s.id);
+ scenes.push({...s,labels,v:mod.scenes[s.id]({L,E,S:s.t,Z:s.end,at,tr,label,title:D.title})})}
+const cap=document.querySelector('#cap span'),fade=document.getElementById('fade');
+window.renderAt=t=>{const i=Math.max(0,scenes.findLastIndex(s=>t>=s.t)),s=scenes[i];
+ const c=s.v.update(t)||{};// camera: list of [time, eye, target]
+ const K=s.v.cams;let j=0;while(j<K.length-1&&t>=K[j+1][0])j++;const a=K[Math.max(0,j-1)],b=K[j],k=ss(b[0],b[0]+(b[3]||1.4),t);
+ const e=V(...a[1]).lerp(V(...b[1]),k),g=V(...a[2]).lerp(V(...b[2]),k),d=(t-s.t)*.3;e.x+=Math.sin(d)*.22;e.y+=Math.sin(d*.8)*.08;cam.position.copy(e);cam.lookAt(g);cam.updateMatrixWorld();
+ scenes.forEach(x=>x.labels.forEach(l=>{let z=0;if(x===s)for(const[a,b]of l.windows)z=Math.max(z,pop(a,t,.45)*(1-ss(b-.2,b,t)));l.e.style.display=z>.01?'':'none';if(z<=.01)return;if(l.o.text)l.e.textContent=l.o.text(t);let X,Y;if(l.o.screen){[X,Y]=l.pos}else{const p=(typeof l.pos==='function'?l.pos(t):V(...l.pos)).clone().project(cam);X=(p.x+1)*W/2;Y=(1-p.y)*H/2}l.e.style.left=X+'px';l.e.style.top=Y+'px';l.e.style.transform=`translate(-50%,-50%) scale(${z})`}));
+ fade.style.opacity=Math.max(1-ss(s.t,s.t+.35,t),ss(s.end-.35,s.end,t));
+ let x='';for(const[a,b]of D.caps)if(t>=a-.05)x=b;const ln=s.lines.findLast(l=>t>=l.t-.05);cap.textContent=x;cap.style.visibility=ln&&t<ln.end+.35?'':'hidden';
+ R.render(s.v.scene,cam)};
+window.info=scenes.map(s=>({id:s.id,t:s.t,end:s.end,L:s.lines.map(l=>[l.t,l.end])}));
+await Promise.all(['తెలుగు','abc'].map(x=>document.fonts.load('700 40px "Baloo Tammudu 2"',x)));await document.fonts.ready;window.ready=true;
+</script>
