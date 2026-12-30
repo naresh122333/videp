@@ -1,4 +1,4 @@
-"""Narration + word timings: uv run --with edge-tts voice.py te en"""
+"""Narration + word timings: uv run --no-project --with edge-tts voice.py te en"""
 import asyncio, json, os, subprocess, sys
 import ssl
 import certifi

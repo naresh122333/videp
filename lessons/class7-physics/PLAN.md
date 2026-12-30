@@ -17,6 +17,6 @@ Total: 5 full lessons and 23 Shorts, each in 2 languages.
 
 ## Making a video again
 
-In `pilot/`: `npm install`, then `uv run --with edge-tts voice.py te en`, then `node render.cjs te` (or `en`). Needs Playwright with Chromium and FFmpeg.
+In `pilot/`: `npm install`, then `uv run --no-project --with edge-tts voice.py te en`, then `node render.cjs te` (or `en`). Needs Playwright with Chromium and FFmpeg.
 Narration text is in `pilot/script.json`. The voices come from Microsoft Edge's online read-aloud service through the unofficial
 `edge-tts` tool, so check its terms before earning money from the videos.
