@@ -1,0 +1,12 @@
+// node render.cjs <lang> [t1,t2,... for stills]
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawnSync}=require('child_process');
+const [lang,stills]=process.argv.slice(2),FPS=30,W=4,out=`build/f_${lang}`;
+const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css'};
+const srv=http.createServer((q,r)=>{const f=path.join(__dirname,path.normalize(decodeURIComponent(q.url.split('?')[0])));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});r.end(b)})});
+srv.listen(0,'127.0.0.1',async()=>{const url=`http://127.0.0.1:${srv.address().port}/index.html?lang=${lang}`;fs.mkdirSync(out,{recursive:true});
+ const D=JSON.parse(fs.readFileSync(`build/${lang}.json`)),n=Math.round(D.total*FPS),t0=Date.now();
+ const jobs=stills?stills.split(',').map((t,i)=>[+t,`build/still_${lang}_${i}.jpg`]):[...Array(n)].map((_,i)=>[i/FPS,`${out}/${String(i).padStart(5,'0')}.jpg`]);let k=0;
+ await Promise.all([...Array(stills?2:W)].map(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.error(e);process.exit(1)});p.on('console',m=>m.type()==='error'&&console.error(m.text()));await p.goto(url);await p.waitForFunction('window.ready',null,{timeout:40000});
+  while(k<jobs.length){const [t,f]=jobs[k++];if(!stills&&fs.existsSync(f))continue;await p.evaluate(t=>renderAt(t),t);await p.screenshot({path:f+'.tmp',type:'jpeg',quality:93});fs.renameSync(f+'.tmp',f)}await b.close()}));
+ console.log(jobs.length,'frames',((Date.now()-t0)/1000).toFixed(1)+'s');srv.close();
+ if(!stills)process.exit(spawnSync('ffmpeg',['-y','-v','error','-framerate',''+FPS,'-i',`${out}/%05d.jpg`,'-i',`build/${lang}.wav`,'-c:v','libx264','-crf','19','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',`class7-circuit-short-${lang}.mp4`],{stdio:'inherit'}).status)});

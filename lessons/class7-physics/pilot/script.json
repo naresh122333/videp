@@ -1,0 +1,18 @@
+{
+ "te": {"voice":"te-IN-ShrutiNeural","title":"బల్బ్ ఎలా వెలుగుతుంది?",
+  "labels":{"cell":"సెల్ (Cell)","lamp":"బల్బ్ (Lamp)","switch":"స్విచ్ (Switch)","wire":"వైర్ (Wire)","open":"ఓపెన్ సర్క్యూట్ · OFF","closed":"క్లోజ్డ్ సర్క్యూట్ · ON"},
+  "lines":["స్విచ్ నొక్కగానే బల్బ్ వెలుగుతుంది. కానీ ఎలా? చూద్దాం!",
+   "ఇది ఎలక్ట్రిక్ సెల్. ఇది మనకు విద్యుత్ శక్తిని ఇస్తుంది. దీనికి పాజిటివ్, నెగటివ్ అనే రెండు టెర్మినల్స్ ఉంటాయి.",
+   "ఈ వైర్లు సెల్‌ని, స్విచ్‌ని, బల్బ్‌ని కలుపుతాయి. ఈ దారినే ఎలక్ట్రిక్ సర్క్యూట్ అంటారు.",
+   "స్విచ్ ఆఫ్‌లో ఉంటే, దారిలో గ్యాప్ ఉంటుంది. అందుకే కరెంట్ ప్రవహించదు. ఇది ఓపెన్ సర్క్యూట్.",
+   "స్విచ్ ఆన్ చేస్తే, దారి పూర్తవుతుంది. కరెంట్ పాజిటివ్ టెర్మినల్ నుంచి నెగటివ్ టెర్మినల్‌కి ప్రవహిస్తుంది. బల్బ్ వెలుగుతుంది! ఇది క్లోజ్డ్ సర్క్యూట్.",
+   "గుర్తుంచుకోండి. క్లోజ్డ్ సర్క్యూట్ అయితే కరెంట్ ఉంటుంది. ఓపెన్ సర్క్యూట్ అయితే ఉండదు. మరి బల్బ్ బదులు ఎల్ఈడీ పెట్టి, సెల్‌ని తిప్పితే ఏమవుతుంది? కామెంట్ చేయండి!"]},
+ "en": {"voice":"en-IN-NeerjaExpressiveNeural","title":"How does a bulb glow?",
+  "labels":{"cell":"Electric cell","lamp":"Lamp","switch":"Switch","wire":"Wire","open":"Open circuit · OFF","closed":"Closed circuit · ON"},
+  "lines":["Press a switch, and the bulb glows. But how? Let's find out!",
+   "This is an electric cell. It gives us electrical energy. It has two terminals: positive and negative.",
+   "These wires join the cell, the switch and the lamp. This path is called an electric circuit.",
+   "When the switch is off, there is a gap in the path. So no current flows. This is an open circuit.",
+   "Turn the switch on, and the path is complete. Current flows from the positive terminal to the negative terminal. The lamp glows! This is a closed circuit.",
+   "Remember: in a closed circuit, current flows. In an open circuit, it does not. Now, what if we use an LED instead, and turn the cell around? Tell me in the comments!"]}
+}
