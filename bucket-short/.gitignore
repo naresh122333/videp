@@ -1,0 +1,6 @@
+*.mp4
+audio/mix.wav
+audio/line_*.wav
+audio/vo_kokoro.wav
+seg/
+stills/
