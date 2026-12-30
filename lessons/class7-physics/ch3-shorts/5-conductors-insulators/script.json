@@ -1,0 +1,41 @@
+{
+ "format": "vertical",
+ "title": {
+  "te": "కండక్టరా? ఇన్సులేటరా?",
+  "en": "Conductor or insulator?"
+ },
+ "scenes": [
+  {
+   "id": "conductors",
+   "te": [
+    "దేనిలో నుంచి కరెంట్ వెళ్తుంది? ఈ గ్యాప్‌లో వస్తువులు పెట్టి చూద్దాం!",
+    "మెటల్ తాళం చెవి? వెలిగింది! ప్లాస్టిక్ స్కేల్? వెలగలేదు. రబ్బరు? వెలగలేదు. చెక్క పుల్ల? వెలగలేదు.",
+    "కరెంట్‌ని సులభంగా వెళ్లనిచ్చే పదార్థాలను కండక్టర్లు అంటారు. మెటల్స్ మంచి కండక్టర్లు.",
+    "కరెంట్‌ని వెళ్లనివ్వని పదార్థాలను ఇన్సులేటర్లు అంటారు. ప్లాస్టిక్, రబ్బరు, గాజు ఇన్సులేటర్లు.",
+    "అందుకే వైర్ లోపల కాపర్ ఉంటుంది, బయట ప్లాస్టిక్ ఉంటుంది.",
+    "గుర్తుంచుకోండి! మన శరీరం కూడా కండక్టరే. అందుకే తడి చేతులతో స్విచ్‌లను, ప్లగ్‌లను ఎప్పుడూ తాకకండి."
+   ],
+   "en": [
+    "Which of these lets current pass? Let's place them in this gap and see!",
+    "A metal key? It glows! A plastic scale? No. A rubber eraser? No. A wooden stick? No.",
+    "Materials that let current flow through them easily are called conductors. Metals are good conductors.",
+    "Materials that do not let current pass are called insulators. Plastic, rubber and glass are insulators.",
+    "That is why a wire has copper on the inside, and plastic on the outside.",
+    "Remember! Your body is a conductor too. So never touch switches or plugs with wet hands."
+   ]
+  },
+  {
+   "id": "end",
+   "card": {
+    "te": "స్టీల్ చెంచా: కండక్టరా? ఇన్సులేటరా?",
+    "en": "A steel spoon: conductor or insulator?"
+   },
+   "te": [
+    "మరి స్టీల్ చెంచా? కండక్టరా, ఇన్సులేటరా? కామెంట్ చేయండి!"
+   ],
+   "en": [
+    "What about a steel spoon? Conductor or insulator? Tell me in the comments!"
+   ]
+  }
+ ]
+}

@@ -3,7 +3,9 @@ import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 export {T};
-export const W=1920,H=1080,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
+// ?v=1 switches to vertical 9:16
+export const VERT=new URLSearchParams(location.search).get('v')==='1',W=VERT?1080:1920,H=VERT?1920:1080;
+export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 export const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)},mix=(a,b,k)=>a+(b-a)*k;
 export const pop=(a,t,d=.5)=>{t=cl((t-a)/d);return t<=0?0:1+2.7*(t-1)**3+1.7*(t-1)**2};
 export const win=(a,b,t,f=.3)=>ss(a,a+f,t)*(1-ss(b-f,b,t));
@@ -16,7 +18,7 @@ export const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;
 const env=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
 export function stage({bg='#16255a',floor='#2a3f86',key=2.2,envI=.45,floorY=-.3}={}){
- const s=new T.Scene();s.background=new T.Color(bg);s.fog=new T.Fog(bg,18,40);s.environment=env;s.environmentIntensity=envI;
+ const s=new T.Scene();s.background=new T.Color(bg);s.fog=new T.Fog(bg,VERT?30:18,VERT?62:40);s.environment=env;s.environmentIntensity=envI;
  const k=new T.DirectionalLight('#fff1dd',key);k.position.set(-4,9,6);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-9,right:9,top:9,bottom:-9});k.shadow.bias=-.0005;k.shadow.normalBias=.03;s.add(k);s.key=k;
  if(floor)add(s,new T.PlaneGeometry(120,120),M(floor,{roughness:.9}),[0,floorY,0]).rotation.x=-Math.PI/2;return s}
 const glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,256);return new T.CanvasTexture(c)})();

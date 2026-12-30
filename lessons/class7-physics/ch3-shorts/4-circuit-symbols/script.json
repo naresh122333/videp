@@ -1,0 +1,37 @@
+{
+ "format": "vertical",
+ "title": {
+  "te": "సర్క్యూట్ గుర్తులు",
+  "en": "Circuit symbols"
+ },
+ "scenes": [
+  {
+   "id": "diagram",
+   "te": [
+    "ప్రతిసారీ సెల్, బల్బ్ బొమ్మలు గీయడం కష్టం కదా? అందుకే మనం గుర్తులు వాడతాం.",
+    "సెల్ గుర్తులో పొడవైన గీత పాజిటివ్. పొట్టి గీత నెగటివ్.",
+    "ఎల్ఈడీ గుర్తులో త్రిభుజం, కరెంట్ వెళ్లే దిశను చూపిస్తుంది. రెండు చిన్న బాణాలు, వెలుగు వస్తుందని చెబుతాయి.",
+    "ఇలా గుర్తులతో గీసిన బొమ్మను సర్క్యూట్ డయాగ్రమ్ అంటారు."
+   ],
+   "en": [
+    "It is hard work to draw a cell and a bulb every time, isn't it? That is why we use symbols.",
+    "In the symbol for a cell, the long line is positive. The short line is negative.",
+    "In the symbol for an LED, the triangle shows the direction in which current can flow. The two small arrows tell us that it gives out light.",
+    "A circuit drawn with symbols like these is called a circuit diagram."
+   ]
+  },
+  {
+   "id": "end",
+   "card": {
+    "te": "వృత్తంలో ✕ ఉంటే, అది ఏ గుర్తు?",
+    "en": "A circle with a cross: which symbol?"
+   },
+   "te": [
+    "ఇప్పుడు మీ వంతు! వృత్తంలో క్రాస్ ఉంటే, అది దేని గుర్తు? కామెంట్ చేయండి!"
+   ],
+   "en": [
+    "Now it's your turn! A circle with a cross inside: what is it the symbol for? Tell me in the comments!"
+   ]
+  }
+ ]
+}

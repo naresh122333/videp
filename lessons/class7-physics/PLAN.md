@@ -31,3 +31,5 @@ From this folder, after `npm install`:
 3. `node engine/render.cjs ch3-electricity te` makes the video
 
 A stopped render continues from where it was. Delete `build/f_te` (or `f_en`) before rendering again after a change.
+
+Chapter 3 Shorts 2 to 5 are in `ch3-shorts/`. They reuse the lesson's scenes in 9:16, for example `node engine/render.cjs ch3-shorts/3-led-one-way te`.

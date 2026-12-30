@@ -8,7 +8,9 @@ VOICE = {"te": "te-IN-ShrutiNeural", "en": "en-IN-NeerjaExpressiveNeural"}
 LEAD, GAP, OUT, SR = .9, .45, .7, 24000
 lesson, langs = sys.argv[1], sys.argv[2:]
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", lesson)); os.makedirs("build/v", exist_ok=True)
-S = json.load(open("script.json")); sem = asyncio.Semaphore(6)
+S = json.load(open("script.json")); VERT = S.get("format") == "vertical"
+if VERT: LEAD, GAP, OUT = .35, .25, .4
+sem = asyncio.Semaphore(6)
 async def one(lang, sid, i, text):
     f = f"build/v/{lang}_{sid}_{i}"
     if os.path.exists(f + ".json"):
@@ -46,12 +48,12 @@ async def main():
                     words = words2
                 at = [t + w[0] for w in words]
                 lines.append({"t": t, "end": t+end, "words": [[round(a, 3), w] for a, w in zip(at, toks)]})
-                caps += captions(toks, at, 52 if lang == "en" else 44); parts.append((t, pcm(f, end)))
+                caps += captions(toks, at, (40 if VERT else 52) if lang == "en" else (32 if VERT else 44)); parts.append((t, pcm(f, end)))
                 t += end + GAP + s.get("pause", {}).get(str(i), 0)
-            t += OUT; scenes.append({"id": s["id"], "t": start, "end": t, "lines": lines})
+            t += OUT; scenes.append({"id": s["id"], "t": start, "end": t, "lines": lines, "card": s.get("card", {}).get(lang, "")})
         buf = bytearray(int((t+.5)*SR)*2)
         for a, b in parts: k = int(a*SR)*2; buf[k:k+len(b)] = b[:len(buf)-k]
         subprocess.run(["ffmpeg","-y","-v","error","-f","s16le","-ac","1","-ar",str(SR),"-i","-","-af","loudnorm=I=-14:TP=-1.5:LRA=11","-ar","48000",f"build/{lang}.wav"], input=bytes(buf), check=True)
-        json.dump({"lang": lang, "title": S["title"][lang], "total": t+.5, "scenes": scenes, "caps": caps}, open(f"build/{lang}.json", "w"), ensure_ascii=False)
+        json.dump({"lang": lang, "format": S.get("format", "wide"), "title": S["title"][lang], "total": t+.5, "scenes": scenes, "caps": caps}, open(f"build/{lang}.json", "w"), ensure_ascii=False)
         print(lang, f"{t/60:.2f} min, {len(flat)} lines, {bad} with estimated word times")
 asyncio.run(main())

@@ -1,4 +1,4 @@
-import {T,V,cl,ss,mix,pop,win,M,C,add,box,cyl,grp,stage,glow,cell,lamp,led,torch,wire,path,flow,boardTop,canvasTex} from 'engine';
+import {T,V,VERT,cl,ss,mix,pop,win,M,C,add,box,cyl,grp,stage,glow,cell,lamp,led,torch,wire,path,flow,boardTop,canvasTex} from 'engine';
 const RED='#dc2626',GREEN='#16a34a',vis=(o,v)=>{o.visible=v};
 // circuit loop used in several scenes: cell in front, lamp at the back, + on the right
 const X=2.7,ZF=1.7,ZB=-1.6,Y=.3;
@@ -65,7 +65,7 @@ led({L,E,S,Z,at,label,tr}){
  const cv=canvasTex(512,512),x=cv.x;x.fillStyle='#1d4ed8';x.beginPath();x.arc(256,256,250,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=18;x.beginPath();x.arc(256,256,232,0,7);x.stroke();x.fillStyle='#fff';x.beginPath();x.moveTo(256,80);x.lineTo(380,230);x.lineTo(300,230);x.lineTo(300,420);x.lineTo(212,420);x.lineTo(212,230);x.lineTo(132,230);x.fill();cv.t.needsUpdate=true;
  const sg=grp(sc,[-2.1,0,-.2]);add(sg,cyl(.06,.06,1.8),C.metal,[0,.9,0]);const dsk=add(sg,cyl(.75,.75,.08),[M('#fff'),new T.MeshStandardMaterial({map:cv.t,roughness:.5}),M('#fff')],[0,2.2,0]);dsk.rotation.set(Math.PI/2,Math.PI/2,0);
  label(tr('LED · ఫిలమెంట్ లేదు','LED · no filament'),[0,4.15,ZB],[at(0,/^(ఎల్ఈడీ|LED)/),L[1]-.1]);label(tr('పొడవైన కాలు +','Longer leg +'),[1.75,1.5,ZB],[at(1,/^(పొడవైనది|longer)/),L[2]+1.2],{bg:C.red});label(tr('పొట్టి కాలు −','Shorter leg −'),[-1.75,1.5,ZB],[at(1,/^(పొట్టిది|shorter)/),L[2]+1.2],{bg:C.blue});
- label('yes',[1.6,3.4,ZB],[[on+.2,sw-.1],[inc+1.2,Z]]);label('no',[1.6,3.4,ZB],[off,L[3]-.1]);label(tr('ఒకే దిశ','One way'),[-2.1,3.4,-.2],[at(3,/^(ఒకే|one-way)/),inc-.1]);label(tr('ఎటు కలిపినా ✓','Either way ✓'),[0,3.75,ZB],[inc+1.2,Z],{bg:GREEN});
+ label('yes',[1.6,3.4,ZB],[[on+.2,sw-.1],[inc+1.2,Z]]);label('no',[1.6,3.4,ZB],[off,L[3]-.1]);label(tr('ఒకే దిశ','One way'),[-2.1,3.4,-.2],[at(3,/^(ఒకే|one-way)/),inc-.1]);label(tr('ఎటు కలిపినా ✓','Either way ✓'),[0,VERT?4.7:3.75,ZB],[inc+1.2,Z],{bg:GREEN});
  return{scene:sc,cams:[[S,[1,3.4,7.4],[0,2,ZB]],[L[1],[.6,2.6,5.6],[0,1.95,ZB]],[L[2],[1.6,5,10.2],[0,1.2,-.2]],[L[3],[0,4.6,10],[0,1.4,-.2]]],update(t){
   const u=ss(sw,sw+.8,t)*(1-ss(L[3]-.1,L[3]+.7,t));d.rotation.y=Math.PI*u;d.position.y=.2+Math.sin(Math.PI*u)*.8;const c=t>=L[2]-.1;a.visible=b.visible=c;const x1=ss(inc-.5,inc+.1,t),x2=ss(inc,inc+.6,t),v=ss(on-.1,on+.2,t)*(u<.02?1:0)*(x1>0?0:1),lv=ss(inc+.6,inc+.8,t);d.position.y+=x1*5;vis(d,x1<1);vis(clip,x1<1);d.set(v,t);dots(Math.max(v,lv),t-on);
   sg.scale.setScalar(Math.max(.001,pop(L[3]+.2,t)*(1-x1)));vis(lp,x2>0);lp.scale.setScalar(1.4);lp.position.y=(1-x2)*5;lp.rotation.y=Math.PI*ss(inc+1.3,inc+2.3,t);lp.set(lv,{t,halo:.8})}}},

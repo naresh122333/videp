@@ -1,0 +1,39 @@
+{
+ "format": "vertical",
+ "title": {
+  "te": "సెల్ లేదా బ్యాటరీ?",
+  "en": "Cell or battery?"
+ },
+ "scenes": [
+  {
+   "id": "cell",
+   "te": [
+    "సెల్, బ్యాటరీ ఒకటేనా? టార్చ్ తెరిచి చూద్దాం! లోపల ఎలక్ట్రిక్ సెల్స్ ఉన్నాయి.",
+    "సెల్‌కి ఒక వైపు చిన్న మెటల్ క్యాప్ ఉంటుంది. అది పాజిటివ్ టెర్మినల్. రెండో వైపు చదునైన మెటల్ డిస్క్ ఉంటుంది. అది నెగటివ్ టెర్మినల్.",
+    "ఒక సెల్ పాజిటివ్‌ని, ఇంకో సెల్ నెగటివ్‌కి కలిపితే, దాన్ని బ్యాటరీ అంటారు.",
+    "ఒక సెల్‌ని తిప్పి పెడితే, టార్చ్ వెలగదు. అందుకే సెల్స్ సరైన క్రమంలో పెట్టాలి.",
+    "సరదా విషయం! ఫోన్‌లో ఒకే సెల్ ఉన్నా, దాన్ని కూడా మనం బ్యాటరీ అనే పిలుస్తాం."
+   ],
+   "en": [
+    "Are a cell and a battery the same thing? Let's open a torch! Inside, there are electric cells.",
+    "One side of a cell has a small metal cap. That is the positive terminal. The other side has a flat metal disc. That is the negative terminal.",
+    "Join the positive of one cell to the negative of the next, and you have a battery.",
+    "If you put one cell in backwards, the torch will not light up. So the cells must be in the right order.",
+    "Fun fact! Even when a phone has just a single cell, we still call it a battery."
+   ]
+  },
+  {
+   "id": "end",
+   "card": {
+    "te": "మీ టీవీ రిమోట్‌లో ఎన్ని సెల్స్ ఉన్నాయి?",
+    "en": "How many cells does your TV remote use?"
+   },
+   "te": [
+    "మీ టీవీ రిమోట్‌లో ఎన్ని సెల్స్ ఉన్నాయి? చూసి, కామెంట్ చేయండి!"
+   ],
+   "en": [
+    "How many cells does your TV remote use? Check, and tell me in the comments!"
+   ]
+  }
+ ]
+}
