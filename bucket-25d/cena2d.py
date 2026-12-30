@@ -38,8 +38,14 @@ def heroi(q0, q1, fi, K, caras, agua=lambda q: 1., olhar=None, **k):
     def frente(c, s, q):
         h = circ(fi(q), RH); a = s.m.loc(h); v = s.m.loc(circ(fi(q), RH + .4)) - a; x, y = s.J['D']
         c.save(); c.translate(float(x), float(y)); c.rotate(math.degrees(math.atan2(v[1], v[0])) - 90); balde(c, .92, agua(q), .03 * math.sin(q * .5)); c.restore()
+    class Lado(dict):
+        def get(s_, k, d=None): return (2 if math.sin(fi(s_.q)) > -.15 else -1) if k == 'zD' else dict.get(s_, k, d)
+    ex = Lado(); ex.q = q0
     K = {a: dict(b) for a, b in K.items()}; K[min(K)] = dict(dict(E=(-.62, .62)), **K[min(K)], wD=1)
-    return Ator('heroi', [(q0, (0, .5))], K, caras, q0, q1, U=U, liD=lambda q: circ(fi(q), RH), frente=frente, box=(-3.0, 3.0, -5.4, 1.9), olhar=olhar or [(q0, None)], sem=4, extra=dict(zD=2), **k)
+    a = Ator('heroi', [(q0, (0, .5))], K, caras, q0, q1, U=U, liD=lambda q: circ(fi(q), RH), frente=frente, box=(-3.0, 3.0, -5.4, 1.9), olhar=olhar or [(q0, None)], sem=4, **k)
+    a.extra = ex; des = a.desenho
+    def desenho(q): ex.q = q; return des(q)
+    a.desenho = desenho; return a
 
 # ---- drawing helpers (screen px, positions in the world)
 def P2(q, W): p, z, f = proj(q, W); return float(p[0]), float(p[1]), f / z
@@ -115,21 +121,38 @@ def H(Q, q):
     if q > 650: rastro(Q, q, fi_H)
     pinta(Q, q, [_H()])
     if al > 0: f = fi_H(q); seta(Q, q, circ(f, 1.86), circ(f, 1.38), .075, 'o', sal(q, 626), al); rot(Q, q, 628, 655, 'BUCKET PUSHES IN', xy=(540, 300), t=88, cor='#FFC23E')
-    rot(Q, q, 672, 730, 'WATER STAYS IN', xy=(540, 300), t=104, cor='#8CF07A')
+    rot(Q, q, 672, 730, 'WATER STAYS IN', xy=(540, 300), t=90, cor='#8CF07A')
 HIT = 772
 def agua_I(q): return 1 - ez((q - 754) / 12)
 @uma
-def _I(): return heroi(704, 798, fi_I, {704: dict(r=0), 752: dict(E=(-.66, -.15)), HIT: dict(E=(-.70, .35), ag=.30, ramp=3), 782: dict(E=(-.52, .80), ag=.06)}, [(704, 'sorri'), (746, 'susto'), (HIT, 'medo'), (784, 'cansado')], agua=agua_I, olhar=[(704, None), (738, (.1, .1, 2.8)), (HIT, None)])
+def _I(): return heroi(704, 798, fi_I, {704: dict(r=0), 752: dict(E=(-.66, -.15)), HIT: dict(E=(-.70, .35), ag=.30, ramp=3), 782: dict(E=(-.52, .80), ag=.06)}, [(704, 'sorri'), (746, 'susto'), (HIT, 'susto'), (782, 'cansado')], agua=agua_I, olhar=[(704, None), (738, (.1, .1, 2.8)), (HIT, None)])
 def I(Q, q):
     v = float(np.interp(q, [712, 757, 767], [5.2, 1.1, 0])); q < 745 and rastro(Q, q, fi_I, .5 * (1 - ez((q - 728) / 17))); pinta(Q, q, [_I()])
-    rim, hat = circ(fi_I(q), .84), np.array([0., .40, 2.20])
-    if 754 <= q < 784:
-        a, b = min(1, ((q - 754) / 18) ** 2), ez((q - 766) / 16); A_, B_ = rim + (hat - rim) * b, rim + (hat - rim) * a; x0, y0, m = P2(q, A_); x1, y1, _ = P2(q, B_); w = .20 * m; p = cur([(x0 - w, y0), (x1 - w * 1.2, (y0 + y1) / 2), (x1 - w * 1.4, y1), (x1, y1 + w * .5), (x1 + w * 1.4, y1), (x1 + w * 1.2, (y0 + y1) / 2), (x0 + w, y0)], True, .8); Q.pinta(lambda c: (c.drawPath(p, S(.05 * m)), c.drawPath(p, F(AZ, 1, gl((x0 - w, 0), (x0 + w, 0), [AZ2, AZ, AZ3], None)))))
+    rim, hat = circ(fi_I(q), .80), np.array([0., .36, 2.12]); grad = lambda a, b: gl(a, b, [AZ2, AZ, AZ3], None)
+    if 754 <= q < 780:                # the falling sheet: its front reaches the hair on HIT
+        a, b = min(1, ((q - 754) / (HIT - 756)) ** 2), ez((q - 768) / 11); A_, B_ = rim + (hat - rim) * b, rim + (hat - rim) * a; x0, y0, m = P2(q, A_); x1, y1, _ = P2(q, B_); w = .21 * m
+        p = cur([(x0 - w, y0), (x1 - w * 1.1, (y0 + y1) / 2), (x1 - w * 1.25, y1), (x1, y1 + w * .5), (x1 + w * 1.25, y1), (x1 + w * 1.1, (y0 + y1) / 2), (x0 + w, y0)], True, .8); Q.pinta(lambda c: (c.drawPath(p, S(.05 * m)), c.drawPath(p, F(AZ, 1, grad((x0 - w, 0), (x0 + w, 0))))))
     if q >= HIT:
-        t = (q - HIT) / 30; R = random.Random(5); L = []
-        for i in range(70): a = R.uniform(.05, math.pi - .05); s = R.uniform(1.2, 4.6); W = hat + [math.cos(a) * s * t, R.uniform(-.8, .4) * t, math.sin(a) * s * t * 1.1 - 4.9 * t * t]; W[2] > .02 and L.append((*P2(q, W), R.uniform(.010, .040)))
-        Q.pinta(lambda c: [(c.drawPath(el(x, y, r * m, r * m * 1.25), S(.022 * m)), c.drawPath(el(x, y, r * m, r * m * 1.25), F(AZ)), c.drawCircle(x - r * m * .3, y - r * m * .4, r * m * .28, F('#FFFFFF', .8))) for x, y, m, r in L])
+        t = (q - HIT) / 30; hx, hy, m = P2(q, (0., .36, 1.93)); ab = salta(q - HIT, .6, .35, .6); de = .16 * ez((q - HIT - 8) / 14); al = 1 - ez((q - HIT - 14) / 10)
+        L_ = [(-.42, -.02), (-.40, -.26), (-.20, -.41), (.05, -.45), (.28, -.38), (.42, -.22), (.44, .02), (.40, .26 + de), (.33, .02), (.22, -.10), (.13, .04 + de), (.03, -.13), (-.10, -.09), (-.20, .08 + de), (-.27, -.05), (-.36, .24 + de)]
+        g = cur([(hx + x * m * ab, hy + y * m * ab) for x, y in L_], True, .8); Q.pinta(lambda c: (c.drawPath(g, S(.045 * m)), c.drawPath(g, F(AZ, 1, grad((hx - .4 * m, hy - .4 * m), (hx + .4 * m, hy + .2 * m)))), c.drawPath(cur([(hx - .26 * m, hy - .28 * m), (hx - .10 * m, hy - .36 * m), (hx + .06 * m, hy - .37 * m)], False, .8), S(.035 * m, '#FFFFFF', .8))), alfa=al)
+        R = random.Random(5); L = []
+        for i in range(90):
+            a = R.uniform(-.25, math.pi + .25); sp = R.uniform(1.4, 4.4); W = np.array([math.cos(a) * (.30 + sp * t), .36 + R.uniform(-1.0, .4) * t, 2.08 + math.sin(a) * sp * t - 4.9 * t * t]); k = R.uniform(.014, .050)
+            if W[2] > .02: v_ = (math.cos(a) * sp, math.sin(a) * sp - 9.8 * t); L.append((*P2(q, W), k, math.degrees(math.atan2(-v_[1], v_[0]))))
+        Q.pinta(lambda c: [(c.save(), c.translate(x, y), c.rotate(an), c.drawPath(el(0, 0, r * m * 1.7, r * m), S(.020 * m)), c.drawPath(el(0, 0, r * m * 1.7, r * m), F(AZ)), c.drawCircle(r * m * .5, -r * m * .3, r * m * .28, F('#FFFFFF', .85)), c.restore()) for x, y, m, r, an in L])
+        if q < HIT + 7: x, y, m = P2(q, (0., .36, 2.15)); Q.estrela(x, y, 1.0 * m, '#DDF6FF', 1 - (q - HIT) / 7, 20, 8)
     ruim = v < 3.13; rot(Q, q, 704, 772, '%.1f m/s' % v, xy=(540, 270), t=128, cor='#FF6A5A' if ruim else '#8CF07A'); rot(Q, q, 738, 800, 'TOO SLOW!', xy=(540, 410), t=96, cor='#FF6A5A')
+def pingando(Q, q, xy, q0, q1):
+    """drops running off wet hair and falling to the ground"""
+    L = []
+    for i in range(9):
+        c0 = q0 + i * 5
+        while c0 < q1 - i * 6:
+            t = (q - c0) / 30; x = xy[0] + (-.30 + .075 * i); z = 1.72 - 4.9 * t * t
+            if t >= 0 and z > .03: L.append(P2(q, (x, xy[1] - .12, z)))
+            c0 += 24 + (i * 7) % 11 + (c0 - q0) // 5
+    Q.pinta(lambda c: [(c.drawPath(el(x, y, .017 * m, .030 * m), S(.016 * m)), c.drawPath(el(x, y, .017 * m, .030 * m), F(AZ))) for x, y, m in L])
 @uma
 def _K():
     def frente(c, s, q): x, y = s.J['E']; c.save(); c.translate(float(x), float(y)); c.rotate(4 * math.sin(q * .12)); balde(c, .80, 0); c.restore()
@@ -145,8 +168,8 @@ def lousa(q):
         if q > 837: k = t(837); giz_t(c, 'v =', -.40, .15, .19, '#F6F2E4', alfa=k); giz_t(c, 'g r', .10, .15, .19, '#F6F2E4', alfa=k); p = skia.Path(); [p.lineTo(*z) if i else p.moveTo(*z) for i, z in enumerate([(-.21, .16), (-.17, .13), (-.12, .25), (-.07, .02), (.27, .02)])]; k > .5 and c.drawPath(p, giz(.022))
         if q > 858: k = salta(q - 858, .8, .3, .5); c.save(); c.translate(0, .47); c.scale(k, k); giz_t(c, '= 3.1 m/s', 0, 0, .25, '#8CF07A'); c.restore()
     return f
-def K(Q, q): parede(Q, q, (.42, 1.41, 1.60), 1.0, lousa(q), (-.8, .8, -.66, .66), vol=False); pinta(Q, q, [_K()])
+def K(Q, q): parede(Q, q, (.42, 1.41, 1.60), 1.0, lousa(q), (-.8, .8, -.66, .66), vol=False); pinta(Q, q, [_K()]); pingando(Q, q, (-.80, .50), 782, 900)
 @uma
-def _L(): return (heroi(911, 1043, fi_L, {911: dict(r=0)}, [(911, 'feliz')]), Ator('riso1', [(911, (-1.05, 1.5))], {911: dict(r=30), 975: dict(E=(-.6, -.5), D=(.6, -.5), pula=.16, ramp=4), 981: dict(pula=0), 990: dict(pula=.16, ramp=4), 996: dict(pula=0, E=(-.45, .8), D=(.45, .8))}, [(911, 'duvida'), (970, 'feliz')], 911, 1043, U=.60, sem=7, olhar=[(911, (.1, .4, 2.4))]))
+def _L(): return heroi(911, 1043, fi_L, {911: dict(r=0)}, [(911, 'feliz')])
 def L(Q, q):
-    h, o = _L(); rastro(Q, q, fi_L); pinta(Q, q, [o, h]); rot(Q, q, 940, 980, 'FALLING AT THE TOP', xy=(540, 290), t=88, cor='#8FD8FF'); rot(Q, q, 982, 1030, 'NEVER FALLS OUT', xy=(540, 290), t=100, cor='#8CF07A')
+    rastro(Q, q, fi_L); pinta(Q, q, [_L()]); rot(Q, q, 940, 980, 'FALLING AT THE TOP', xy=(540, 290), t=84, cor='#8FD8FF'); rot(Q, q, 982, 1030, 'NEVER FALLS OUT', xy=(540, 290), t=94, cor='#8CF07A')

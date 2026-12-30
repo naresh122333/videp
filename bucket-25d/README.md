@@ -1,6 +1,6 @@
 # Bucket Short, 2.5D version
 
-Scene source for a 34.8 s vertical Short, timed to `som/voz.wav`. Status: stills done, no draft or final yet, and `som/cena.py` (music and effects) is not written.
+Scene source for a 34.8 s vertical Short, timed to `som/voz.wav`. Status: draft reviewed and corrected, final not rendered yet.
 
 Built with the 2-5d-skill and the engine "Historias em codigo" by paullabs (github.com/paullabs/historias-em-codigo). Free to use, including in monetized videos; it may not be sold, and this credit stays with every copy. See `LICENSE-2-5d-skill.txt`.
 
