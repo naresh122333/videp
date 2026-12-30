@@ -1,8 +1,7 @@
 # 20 GitHub repos for a YouTube studio
 
 Source: [post by @AveryRunsAI on X](https://x.com/AveryRunsAI/status/2137901635258941441).
-Saved 2026-12-30. The links and purposes are as supplied; the repos have not been
-reviewed or tested. Check the code and licence before installing any of them.
+Saved 2026-12-30. The links and purposes are as supplied.
 
 | # | Repo | Purpose |
 |---|---|---|
@@ -26,3 +25,30 @@ reviewed or tested. Check the code and licence before installing any of them.
 | 18 | [Remotion](https://github.com/remotion-dev/remotion) | Programmatic video generation |
 | 19 | [NeonClipping](https://github.com/iamajmeena/neonclipping) | Long videos into Shorts |
 | 20 | [FFmpeg](https://github.com/FFmpeg/FFmpeg) | Video and audio processing |
+
+## Plugging them into Claude Code
+
+```bash
+./scripts/install-youtube-studio.sh
+```
+
+This adds the marketplace in `.claude-plugin/marketplace.json` and installs its plugins for your user.
+Upstream repos are pinned to exact commits and were only skimmed, not audited. Then start a new session.
+
+| Connection | Tools |
+|---|---|
+| Works after install | Rea Video, Popost, Cinecode, Explainer Video, Papercraft, C++ 3D Styles, Manim, Animation Skills, Shorts Studio, Line Art, HyperFrames, Three.js, FFmpeg |
+| Remotion | Not in this marketplace. Use the Remotion plugin from claude.ai |
+| Needs its app running on the same computer | Blender (plus its MCP add-on), Voicebox, NeonClipping, ComfyUI |
+| Needs its CLI and about 13 GB of models | ACE Music |
+| Guides only | Scarlet: its skills are written for the Scarlet app |
+
+Good to know:
+
+- On Debian or Ubuntu, Manim first needs: `sudo apt-get install -y libcairo2-dev libpango1.0-dev pkg-config python3-dev build-essential`.
+- The installer also installs the `popost`, `rea-video` and `manim` commands. It needs Node.js and uv.
+- Some features need your own API keys (for example ElevenLabs or Gemini).
+- Cinecode adds hooks that check prompts and tool calls once its skill has run in a session.
+- Popost updates itself in the background; set `POPOST_NO_AUTO_UPDATE=1` to stop that.
+- Popost and NeonClipping (AGPL) have licence terms that matter if you resell or host them.
+- To switch one off: `claude plugin disable <name>@youtube-studio`.

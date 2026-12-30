@@ -1,0 +1,173 @@
+{
+  "name": "youtube-studio",
+  "owner": {
+    "name": "videp"
+  },
+  "metadata": {
+    "description": "20 video tools for Claude Code, pinned to exact commits"
+  },
+  "plugins": [
+    {
+      "name": "studio-core",
+      "description": "Manim skill, plus ComfyUI, Three.js and FFmpeg guidance and a guide to the whole toolset",
+      "source": "./",
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "rea-video",
+      "description": "Analyse how a video was made",
+      "source": {
+        "source": "github",
+        "repo": "JuneYaooo/rea-video",
+        "sha": "fc2879f92e7392311aa312bbba2fe5c1a7c30362"
+      }
+    },
+    {
+      "name": "popost",
+      "description": "Recreate social media videos and posts",
+      "source": {
+        "source": "github",
+        "repo": "PopostAI/popost",
+        "sha": "bc72d2a579e2e2ca436210b9b468f92e12d8a1bf"
+      }
+    },
+    {
+      "name": "cinecode",
+      "description": "Short films made with code",
+      "source": {
+        "source": "github",
+        "repo": "sarpstar/cinecode",
+        "sha": "610a8504f8348475ba788082deb576d3ea28348b"
+      }
+    },
+    {
+      "name": "explainer-video",
+      "description": "Explainer videos in 100+ styles",
+      "source": {
+        "source": "github",
+        "repo": "doorlessai/explainer-video",
+        "sha": "be559f988bb6f46134d199ba865d2df65f42a708"
+      }
+    },
+    {
+      "name": "mcp-for-blender",
+      "description": "Control Blender (needs Blender and its add-on running)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ahujasid/mcp-for-blender.git",
+        "path": "integrations/claude/mcp-for-blender",
+        "sha": "b4b723bbe1f26c3c24ac14802c31eabddc50b0d9"
+      }
+    },
+    {
+      "name": "papercraft",
+      "description": "Paper pop-up style animation",
+      "source": {
+        "source": "github",
+        "repo": "xikhar/papercraft",
+        "sha": "d47993ebd53cb26e9ea9ad8af4a145ef8bfe033b"
+      }
+    },
+    {
+      "name": "cpp-3d-styles",
+      "description": "C++ 3D animation styles",
+      "source": {
+        "source": "github",
+        "repo": "petergpt/cpp-3d-styles",
+        "sha": "21d98c164488e72c8a36d21b4824247d39ea9118"
+      }
+    },
+    {
+      "name": "animation-skills",
+      "description": "Cartoon and channel-style animation",
+      "source": {
+        "source": "github",
+        "repo": "artemnovitckii/claude-animation-skills",
+        "sha": "e225238a715e5533c0c8f1579eb159a2b849760a"
+      }
+    },
+    {
+      "name": "shorts-studio",
+      "description": "YouTube Shorts creation",
+      "source": {
+        "source": "github",
+        "repo": "fahniazz/shorts-studio-skills",
+        "sha": "63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee"
+      }
+    },
+    {
+      "name": "line-art-animation",
+      "description": "Animated line drawings",
+      "source": {
+        "source": "github",
+        "repo": "JDhruv14/line-art-animation",
+        "sha": "f9be468823ce9efa763be038dca1a90077d2404e"
+      }
+    },
+    {
+      "name": "voicebox",
+      "description": "Local AI voices (needs the Voicebox app running)",
+      "source": "./plugins/voicebox"
+    },
+    {
+      "name": "acemusic",
+      "description": "Local AI music (needs the acemusic CLI and model files)",
+      "source": {
+        "source": "github",
+        "repo": "ACE-Music/ACE-Music-V1-Flash",
+        "sha": "bbf91c1036c7a5bbc79e3948947ac7ef8ee558ce"
+      }
+    },
+    {
+      "name": "scarlet",
+      "description": "Scarlet's editing workflow guides",
+      "source": {
+        "source": "github",
+        "repo": "Forward-Future/scarlet",
+        "sha": "ad4c09c7b4b3483d0478605eba91e735ec194cbd"
+      }
+    },
+    {
+      "name": "hyperframes",
+      "description": "HTML-to-video creation",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/heygen-com/hyperframes.git",
+        "path": "skills",
+        "sha": "bf9153b94c47ee7f4eb167f2c7a7337dfa6e2ab8"
+      },
+      "skills": [
+        "./hyperframes",
+        "./hyperframes-cli",
+        "./hyperframes-registry",
+        "./media-use",
+        "./reverse-any-video",
+        "./style-sampling",
+        "./figma",
+        "./slideshow",
+        "./remotion-to-hyperframes"
+      ]
+    },
+    {
+      "name": "neonclipping",
+      "description": "Long videos into Shorts (needs the NeonClipping app running)",
+      "source": {
+        "source": "github",
+        "repo": "iamajmeena/neonclipping",
+        "sha": "e9732583995c924378c3e64bcd3567e19e0bfdf2"
+      },
+      "mcpServers": {
+        "neonclipping": {
+          "command": "uv",
+          "args": [
+            "run",
+            "--script",
+            "${CLAUDE_PLUGIN_ROOT}/neon_mcp.py"
+          ]
+        }
+      }
+    }
+  ]
+}
