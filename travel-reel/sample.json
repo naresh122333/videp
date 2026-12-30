@@ -1,0 +1,19 @@
+{
+  "text": {
+    "hook": "I thought I barely\ntravelled in 2026",
+    "hook2": "so I mapped every km",
+    "title": "MY 2026",
+    "outro": "so much for “barely”"
+  },
+  "country": "IN",
+  "places": { "Araku Valley": [18.33, 82.87], "Hampi": [15.335, 76.46] },
+  "trips": [
+    { "date": "10–12 Jan 2026", "stops": ["Hyderabad", "Srisailam", "Hyderabad"], "by": "car" },
+    { "date": "14–17 Feb 2026", "stops": ["Hyderabad", "Vijayawada", "Visakhapatnam", "Araku Valley", "Visakhapatnam", "Hyderabad"], "by": ["train", "train", "bus", "bus", "train"] },
+    { "date": "21–23 Mar 2026", "stops": ["Hyderabad", "Hampi", "Hyderabad"], "by": "bike" },
+    { "date": "1–5 May 2026", "stops": ["Hyderabad", "Tirupati", "Chennai", "Puducherry", "Chennai", "Hyderabad"], "by": ["train", "train", "bus", "bus", "flight"] },
+    { "date": "12–16 Aug 2026", "stops": ["Hyderabad", "Bengaluru", "Mysuru", "Ooty", "Bengaluru", "Hyderabad"], "by": ["train", "car", "car", "car", "train"] },
+    { "date": "2–6 Oct 2026", "stops": ["Hyderabad", "Kochi", "Munnar", "Alappuzha", "Kochi", "Hyderabad"], "by": ["flight", "bus", "bus", "boat", "flight"] },
+    { "date": "20–24 Dec 2026", "stops": ["Hyderabad", "Panaji", "Gokarna", "Panaji", "Hyderabad"], "by": ["train", "bike", "bike", "train"] }
+  ]
+}
