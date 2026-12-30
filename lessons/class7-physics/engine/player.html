@@ -31,7 +31,7 @@ window.renderAt=t=>{const i=Math.max(0,scenes.findLastIndex(s=>t>=s.t)),s=scenes
  const e=V(...a[1]).lerp(V(...b[1]),k),g=V(...a[2]).lerp(V(...b[2]),k),d=(t-s.t)*.3;e.x+=Math.sin(d)*.22;e.y+=Math.sin(d*.8)*.08;cam.position.copy(e);cam.lookAt(g);cam.updateMatrixWorld();
  scenes.forEach(x=>x.labels.forEach(l=>{let z=0;if(x===s)for(const[a,b]of l.windows)z=Math.max(z,pop(a,t,.45)*(1-ss(b-.2,b,t)));l.e.style.display=z>.01?'':'none';if(z<=.01)return;if(l.o.text)l.e.textContent=l.o.text(t);let X,Y;if(l.o.screen){[X,Y]=l.pos}else{const p=(typeof l.pos==='function'?l.pos(t):V(...l.pos)).clone().project(cam);X=(p.x+1)*W/2;Y=(1-p.y)*H/2}l.e.style.left=X+'px';l.e.style.top=Y+'px';l.e.style.transform=`translate(-50%,-50%) scale(${z})`}));
  fade.style.opacity=Math.max(1-ss(s.t,s.t+.35,t),ss(s.end-.35,s.end,t));
- let x='';for(const[a,b]of D.caps)if(t>=a-.05)x=b;const ln=s.lines.findLast(l=>t>=l.t-.05);cap.textContent=x;cap.style.visibility=ln&&t<ln.end+.35?'':'hidden';
+ const ln=s.lines.findLast(l=>t>=l.t-.05),own=ln?D.caps.filter(c=>c[0]>=ln.t-.001&&c[0]<=ln.end):[],x=(own.findLast(c=>t>=c[0]-.05)||own[0]||['',''])[1];cap.textContent=x;cap.style.visibility=ln&&t<ln.end+.35?'':'hidden';
  R.render(s.v.scene,cam)};
 window.info=scenes.map(s=>({id:s.id,t:s.t,end:s.end,L:s.lines.map(l=>[l.t,l.end])}));
 await Promise.all(['తెలుగు','abc'].map(x=>document.fonts.load('700 40px "Baloo Tammudu 2"',x)));await document.fonts.ready;window.ready=true;
